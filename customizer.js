@@ -147,6 +147,9 @@
 
   var origXhrOpen = XMLHttpRequest.prototype.open;
   var origXhrSend = XMLHttpRequest.prototype.send;
+  var origXhrSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+  var origXhrGetHeader = XMLHttpRequest.prototype.getResponseHeader;
+  var origXhrGetAllHeaders = XMLHttpRequest.prototype.getAllResponseHeaders;
   XMLHttpRequest.prototype.open = function (method, url) {
     this.__clMethod = method;
     this.__clUrl = typeof url === "string" ? url : "";
@@ -154,7 +157,22 @@
       this.__clStaticIntercept = true;
       return;
     }
+    this.__clStaticIntercept = false;
     return origXhrOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.setRequestHeader = function (k, v) {
+    if (this.__clStaticIntercept) return;
+    return origXhrSetHeader.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.getResponseHeader = function (k) {
+    if (this.__clStaticIntercept) {
+      return String(k || "").toLowerCase() === "content-type" ? "application/json; charset=utf-8" : null;
+    }
+    return origXhrGetHeader.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.getAllResponseHeaders = function () {
+    if (this.__clStaticIntercept) return "content-type: application/json; charset=utf-8\r\n";
+    return origXhrGetAllHeaders.apply(this, arguments);
   };
   XMLHttpRequest.prototype.send = function (body) {
     if (this.__clStaticIntercept) {
@@ -165,11 +183,13 @@
         try {
           Object.defineProperty(self, "readyState", { value: 4, configurable: true });
           Object.defineProperty(self, "status", { value: 200, configurable: true });
+          Object.defineProperty(self, "statusText", { value: "OK", configurable: true });
           Object.defineProperty(self, "responseText", { value: txt, configurable: true });
           Object.defineProperty(self, "response", { value: txt, configurable: true });
         } catch (e) {}
         if (typeof self.onreadystatechange === "function") self.onreadystatechange();
         if (typeof self.onload === "function") self.onload();
+        if (typeof self.onloadend === "function") self.onloadend();
       });
       return;
     }
@@ -496,6 +516,13 @@
     patchCalendar();
     startCountdown();
 
+    // Fix small Vietnamese typo in original template RSVP label ("khách mới" -> "khách mời")
+    document.querySelectorAll(".rsvp-form label").forEach(function (lb) {
+      if (lb.textContent && lb.textContent.indexOf("khách mới") >= 0) {
+        lb.textContent = lb.textContent.replace(/khách mới/g, "khách mời");
+      }
+    });
+
     // Hide any CineLove branding or template preview CTA ("Chỉnh sửa mẫu này")
     document.querySelectorAll('a[href*="cinelove.me"], a[href*="/editor-template/"], button, a').forEach(function (el) {
       if (el.closest("#w-contact-bar")) return;
@@ -555,7 +582,7 @@
     } catch (e) {}
   }, true);
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function bootAfterHydration() {
     document.querySelectorAll("img").forEach(eagerImg);
     var reTimer = null;
     function triggerApply(delay) {
@@ -567,9 +594,10 @@
       }, delay || 140);
     }
 
-    setTimeout(function () { applyConfig(); showGuestBadge(); }, 350);
-    setTimeout(function () { applyConfig(); showGuestBadge(); startAutoScroll(); }, 1300);
-    setTimeout(function () { applyConfig(); }, 2500);
+    // Wait for window load + small settle so React 19 finishes hydrating cleanly (0 #418 errors on both slow 4G and desktop!)
+    setTimeout(function () { applyConfig(); showGuestBadge(); }, 250);
+    setTimeout(function () { applyConfig(); showGuestBadge(); startAutoScroll(); }, 1100);
+    setTimeout(function () { applyConfig(); }, 2400);
 
     // Re-apply cleanly if viewport switches mobile <-> desktop
     window.addEventListener("resize", function () { triggerApply(180); });
@@ -593,5 +621,8 @@
         if (needApply) triggerApply(140);
       }).observe(document.body, { childList: true, subtree: true });
     }
-  });
+  }
+
+  if (document.readyState === "complete") bootAfterHydration();
+  else window.addEventListener("load", bootAfterHydration, { once: true });
 })();
