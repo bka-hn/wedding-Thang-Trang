@@ -40,13 +40,13 @@ window.WEDDING_CONFIG = {
     address: "Xóm 9 - Phú Mỹ - Tiến Thắng - Hà Nội"
   },
 
-  // Thời gian trên bìa & Đồng hồ đếm ngược (Chủ Nhật 27/12/2026 09:00)
+  // Thời gian trên bìa & Đồng hồ đếm ngược (Lễ Thành Hôn: Chủ Nhật 27/12/2026 11:30)
   weddingDateIso: "2026-12-27",
   secondaryDateIso: "2026-12-26",
-  countdownTargetIso: "2026-12-27T09:00:00+07:00",
+  countdownTargetIso: "2026-12-27T11:30:00+07:00",
   coverPartyTime: "Thứ Bảy - 15 : 00",
   coverPartyDate: "26.12.2026",
-  coverCeremonyTime: "Chủ Nhật - 09 : 00",
+  coverCeremonyTime: "Chủ Nhật - 11 : 30",
   coverCeremonyDate: "27.12.2026",
   calendarMonthTitle: "Tháng 12",
 
@@ -70,9 +70,9 @@ window.WEDDING_CONFIG = {
       address: "Xóm 9 - Phú Mỹ - Tiến Thắng - Hà Nội",
       mapUrl: "https://maps.app.goo.gl/P3KsZ3AsX9EiqfrR7"
     },
-    // 3. Lễ Vu Quy (từ thiep_cuoi.jpg: 09h00 Chủ Nhật 27/12/2026, tức 19/11 Bính Ngọ)
+    // 3. Lễ Vu Quy (10h30 Chủ Nhật 27/12/2026, tức 19/11 Bính Ngọ)
     vuQuy: {
-      time: "Vào Chủ Nhật - 09h00",
+      time: "Vào Chủ Nhật - 10h30",
       day: "27",
       month: "Tháng 12",
       year: "năm 2026",
@@ -80,9 +80,9 @@ window.WEDDING_CONFIG = {
       venue: "TẠI GIA ĐÌNH NHÀ GÁI",
       mapUrl: "https://maps.app.goo.gl/P3KsZ3AsX9EiqfrR7"
     },
-    // 4. Lễ Thành Hôn
+    // 4. Lễ Thành Hôn (11h30 Chủ Nhật 27/12/2026, tức 19/11 Bính Ngọ)
     thanhHon: {
-      time: "Vào Chủ Nhật - 11h00",
+      time: "Vào Chủ Nhật - 11h30",
       day: "27",
       month: "Tháng 12",
       year: "năm 2026",
