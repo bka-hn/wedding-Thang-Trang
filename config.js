@@ -26,11 +26,11 @@ window.WEDDING_CONFIG = {
     brideNumber: "0373549031"
   },
 
-  // Gia đình Nhà Trai (từ thiep_cuoi.jpg)
+  // Gia đình Nhà Trai (từ thiep_cuoi.jpg & địa chỉ cập nhật)
   groomParents: {
     father: "Ông : Trần Văn Tám",
     mother: "Bà : Phạm Thị Ban",
-    address: "Xã Tiến Thắng - Hà Nội"
+    address: "Xóm 6 - Phú Mỹ - Tiến Thắng - Hà Nội"
   },
 
   // Gia đình Nhà Gái (từ thiep_cuoi.jpg)
@@ -58,7 +58,7 @@ window.WEDDING_CONFIG = {
       date: "26 . 12 . 2026",
       lunarDate: "Tức Ngày 18 tháng 11 năm Bính Ngọ",
       venue: "TẠI GIA ĐÌNH NHÀ TRAI",
-      address: "Xã Tiến Thắng - Hà Nội",
+      address: "Xóm 6 - Phú Mỹ - Tiến Thắng - Hà Nội",
       mapUrl: "https://maps.app.goo.gl/cJofxvf6eKtR2kV28"
     },
     // 2. Tiệc cưới Nhà Gái

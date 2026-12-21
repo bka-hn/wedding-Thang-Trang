@@ -86,7 +86,16 @@
     if (/\/_api\/gifts\/animated-gift/i.test(url)) {
       return jsonResponse({
         success: true,
-        gifts: [{ id: "biubiu", name: "BiuBiu", thumbnail: "./_cdn/assets/gifts/thumb/biubiu.png", price: 0 }]
+        gifts: [{
+          id: "0e916cc4-b6a1-49fe-a781-02578a51b5b5",
+          code: "biubiu",
+          title: "Bắn tim",
+          type: "animated",
+          price: 0,
+          bgKey: "gifts/bg/biubiu.png",
+          binKey: "gifts/bin/biubiu.bin",
+          thumbKey: "gifts/thumb/biubiu.png"
+        }]
       });
     }
     if (/\/_api\/(?:showcase\/)?gifts\/received\//i.test(url)) {
@@ -101,9 +110,7 @@
       return jsonResponse({ success: true, views: 1 });
     }
     if (/\/_api\/(?:showcase\/)?messages/i.test(url)) {
-      var list = readLs(LS_WISHES, [
-        { id: "w1", senderName: "Bạn bè thân thiết", content: "Chúc Văn Thăng & Thùy Trang trăm năm hạnh phúc, sớm đón tin vui nhé!", createdAt: new Date().toISOString() }
-      ]);
+      var list = readLs(LS_WISHES, []);
       if (m === "POST") {
         var item = {
           id: "w_" + Date.now(),
@@ -198,12 +205,15 @@
 
   window.alert = function (msg) { try { console.info("[Wedding Info]:", msg); } catch (e) {} };
 
-  // 3. Premium styling: clean luxury look — hide CineLove watermark, preview edit icons, fake sample blessings; add smooth petals & sleek collapsible phone FAB!
+  // 3. Premium styling: hide CineLove watermark & top-left edit buttons, show real guest wishes in #blessing-box, add smooth petals, heart-burst effect & sleek phone FAB!
   var CUSTOM_CSS = [
     ".snowflakes{display:none!important;visibility:hidden!important;opacity:0!important}",
-    ".watermark,.toolbar-toggle-button,#blessing-box,.fixed.top-2.left-2{display:none!important;visibility:hidden!important;pointer-events:none!important}",
+    ".watermark,.toolbar-toggle-button,.fixed.top-2.left-2{display:none!important;visibility:hidden!important;pointer-events:none!important}",
     "@keyframes w-fall-a{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}10%{opacity:.95}50%{transform:translate3d(26px,50vh,0) rotate(175deg);opacity:.9}90%{opacity:.85}100%{transform:translate3d(-18px,108vh,0) rotate(355deg);opacity:0}}",
     "@keyframes w-fall-b{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}10%{opacity:.95}50%{transform:translate3d(-24px,48vh,0) rotate(-165deg);opacity:.9}90%{opacity:.85}100%{transform:translate3d(20px,108vh,0) rotate(-345deg);opacity:0}}",
+    "@keyframes w-heart-fly{0%{transform:translate3d(0,0,0) scale(.4) rotate(0deg);opacity:1}20%{transform:translate3d(var(--dx1),var(--dy1),0) scale(1.15) rotate(var(--rot));opacity:1}100%{transform:translate3d(var(--dx2),var(--dy2),0) scale(.85) rotate(var(--rot2));opacity:0}}",
+    ".w-heart-burst{position:fixed;inset:0;pointer-events:none;z-index:9999999;overflow:hidden}",
+    ".w-heart-p{position:fixed;bottom:56px;will-change:transform,opacity;animation:w-heart-fly 2.2s cubic-bezier(.16,.84,.44,1) forwards;user-select:none;filter:drop-shadow(0 3px 6px rgba(225,29,72,.35))}",
     ".w-snow-layer{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden}",
     ".w-snow-item{position:absolute;top:-34px;will-change:transform,opacity;animation-name:w-fall-a;animation-timing-function:linear;animation-iteration-count:infinite;user-select:none}",
     ".w-snow-item.alt{animation-name:w-fall-b}",
@@ -227,6 +237,56 @@
     st.textContent = CUSTOM_CSS;
     document.head.appendChild(st);
   }
+
+  // Joyful heart-shooting fountain whenever guest clicks "Bắn tim"!
+  function shootHeartsBurst() {
+    if (!document.body) return;
+    ensureStyle();
+    var layer = document.getElementById("w-heart-burst");
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.id = "w-heart-burst";
+      layer.className = "w-heart-burst";
+      document.body.appendChild(layer);
+    }
+    var icons = ["❤️", "💖", "💗", "💘", "💕", "🥰", "🌸", "✨"];
+    for (var i = 0; i < 22; i++) {
+      var sp = document.createElement("span");
+      sp.className = "w-heart-p";
+      sp.textContent = icons[i % icons.length];
+      var startX = 12 + Math.random() * 76;
+      var dx1 = ((Math.random() - 0.5) * 90).toFixed(0) + "px";
+      var dy1 = (-120 - Math.random() * 140).toFixed(0) + "px";
+      var dx2 = ((Math.random() - 0.5) * 160).toFixed(0) + "px";
+      var dy2 = (-420 - Math.random() * 340).toFixed(0) + "px";
+      var rot = ((Math.random() - 0.5) * 40).toFixed(0) + "deg";
+      var rot2 = ((Math.random() - 0.5) * 90).toFixed(0) + "deg";
+      sp.style.left = startX.toFixed(1) + "%";
+      sp.style.fontSize = (18 + Math.round(Math.random() * 18)) + "px";
+      sp.style.animationDelay = (i * 0.045).toFixed(2) + "s";
+      sp.style.setProperty("--dx1", dx1);
+      sp.style.setProperty("--dy1", dy1);
+      sp.style.setProperty("--dx2", dx2);
+      sp.style.setProperty("--dy2", dy2);
+      sp.style.setProperty("--rot", rot);
+      sp.style.setProperty("--rot2", rot2);
+      layer.appendChild(sp);
+      setTimeout((function (node) { return function () { if (node && node.parentNode) node.parentNode.removeChild(node); }; })(sp), 2900);
+    }
+  }
+  window.addEventListener("w-shoot-hearts", shootHeartsBurst);
+
+  // Redirect the bottom-toolbar gift-box icon to open the couple's REAL VietQR modal (OCB & Techcombank) instead of CineLove's paid virtual gift drawer
+  document.addEventListener("click", function (ev) {
+    var giftBtn = ev.target && ev.target.closest && ev.target.closest("#cinelove-gift-button");
+    if (!giftBtn) return;
+    var qrNode = document.querySelector('[data-node-id="xFiKdlWhK2"]');
+    if (!qrNode) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    var target = qrNode.querySelector("img") || qrNode.querySelector('[style*="cursor"]') || qrNode;
+    if (target && typeof target.click === "function") target.click();
+  }, true);
 
   function mountFallingEffect() {
     if (!document.body) return;
