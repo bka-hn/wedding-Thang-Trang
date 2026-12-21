@@ -224,7 +224,21 @@
     ".w-contact-fab:hover{transform:scale(1.06)}",
     ".w-contact-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:rgba(138,13,13,.94);color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.24);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);white-space:nowrap}",
     ".w-contact-btn.bride{background:rgba(190,24,93,.94)}",
-    "@media(max-width:520px){.w-contact-bar{right:10px;bottom:72px}}"
+    "@media(max-width:520px){.w-contact-bar{right:10px;bottom:72px}}",
+    "[data-node-id='o06UC0RYvH'],[data-node-id='Cwh7NCugke'],[data-node-id='o06UC0RYvH'] *,[data-node-id='Cwh7NCugke'] *{font-family:'Quicksand',sans-serif!important;font-weight:700!important;font-synthesis:none!important;-webkit-font-smoothing:antialiased!important;line-height:1.55!important}",
+    ".w-qr-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important}",
+    ".w-qr-col{display:flex!important;flex-direction:column!important;height:100%!important;min-width:0!important}",
+    ".w-qr-card{display:flex!important;flex-direction:column!important;align-items:center!important;height:100%!important;width:100%!important;min-width:0!important}",
+    ".w-qr-head{width:100%!important;min-height:22px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:nowrap!important;font-family:'Quicksand',system-ui,sans-serif!important;font-weight:700!important;font-size:12.5px!important;line-height:1.25!important;color:#44403c!important;margin-bottom:6px!important}",
+    ".w-qr-box{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;flex:1 1 auto!important;width:100%!important;padding:12px 8px 11px!important;box-sizing:border-box!important;border-radius:14px!important}",
+    ".w-qr-imgwrap{width:112px!important;height:112px!important;background:#fff!important;border-radius:10px!important;padding:4px!important;border:1px solid #e7e5e4!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;margin-bottom:8px!important}",
+    ".w-qr-imgwrap img{width:100%!important;height:100%!important;object-fit:contain!important}",
+    ".w-qr-meta{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;gap:2px!important}",
+    ".w-qr-name{display:block!important;white-space:nowrap!important;font-family:'Quicksand',system-ui,sans-serif!important;font-size:11px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-0.15px!important;color:#292524!important;margin:0!important}",
+    ".w-qr-bank{display:block!important;white-space:nowrap!important;font-family:'Quicksand',system-ui,sans-serif!important;font-size:11px!important;font-weight:500!important;line-height:1.3!important;color:#78716c!important;margin:0!important}",
+    ".w-qr-acc{display:block!important;white-space:nowrap!important;font-size:11.5px!important;font-weight:600!important;color:#44403c!important;margin-top:1px!important}",
+    ".w-qr-copy{margin-top:8px!important;padding:4px 12px!important;font-size:11.5px!important;font-weight:600!important}",
+    "@media(max-width:374px){.w-qr-name{font-size:10px!important}.w-qr-head{font-size:11.5px!important}.w-qr-imgwrap{width:98px!important;height:98px!important}}"
   ].join("");
 
   var PETAL_SVG_1 = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C15 5 20 8.5 19.5 14.5C19 19 15.5 22 12 22C8.5 22 5 19 4.5 14.5C4 8.5 9 5 12 2Z" fill="#ffb3c6"/><path d="M12 4C13.5 7 15 11 12 20C9 11 10.5 7 12 4Z" fill="#ff758f" fill-opacity="0.45"/></svg>';
@@ -582,6 +596,14 @@
         lb.textContent = lb.textContent.replace(/khách mới/g, "khách mời");
       }
     });
+
+    // Expose accessible role/label on the bottom-bar gift button so screen readers & tests can activate it directly
+    var gb = document.getElementById("cinelove-gift-button");
+    if (gb && !gb.getAttribute("role")) {
+      gb.setAttribute("role", "button");
+      gb.setAttribute("tabindex", "0");
+      gb.setAttribute("aria-label", "Hộp mừng cưới");
+    }
 
     // Hide any CineLove branding or template preview CTA ("Chỉnh sửa mẫu này")
     document.querySelectorAll('a[href*="cinelove.me"], a[href*="/editor-template/"], button, a').forEach(function (el) {

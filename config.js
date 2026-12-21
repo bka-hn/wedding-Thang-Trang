@@ -111,7 +111,7 @@ window.WEDDING_CONFIG = {
   // Thông tin ngân hàng trong Hộp Mừng Cưới (ảnh QR thật ở photos/qr-chu-re.png & photos/qr-co-dau.png)
   bankAccounts: {
     groom: {
-      bank: "OCB - Ngân Hàng Phương Đông",
+      bank: "Ngân hàng OCB",
       accountNumber: "0985985498",
       owner: "TRAN VAN THANG"
     },
