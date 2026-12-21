@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'RetroSignature';
+  src: url('./retrosignature.woff2') format('woff2'),
+       url('./retrosignature.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

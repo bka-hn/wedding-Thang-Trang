@@ -1,0 +1,7 @@
+# Ignore raw source photos folder (curated & optimized photos live in photos/)
+photo_real/
+CNAME.example
+preview.mjs
+*.log
+.DS_Store
+Thumbs.db
